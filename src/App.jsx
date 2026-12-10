@@ -2953,9 +2953,9 @@ useEffect(() => {
           <>
             {/* Sticky LAB section at the very top of the app, outside the main flex container */}
             <div className="sticky top-0 z-40 w-full max-w-full border-b border-gray-200 dark:border-gray-700 shadow-sm bg-[#f5f6fa] dark:bg-black px-3 py-2">
-              <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 w-full min-w-0">
-              {/* Left: refresh / sync */}
-              <div className="flex items-center gap-4 sm:gap-6 shrink-0 min-w-0 flex-wrap flex-1">
+              <div className="grid w-full min-w-0 grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 items-start">
+              {/* Left: refresh / sync + LAB */}
+              <div className="flex items-center gap-4 sm:gap-6 min-w-0 flex-wrap">
                 <RefreshControls
                   onRefresh={refreshAllData}
                   storageKey="app_main"
@@ -3018,11 +3018,8 @@ useEffect(() => {
                     Flush closed file
                   </button>
                 </div>
-              </div>
-              {/* Right: LAB + exchange bulk actions */}
-              <div className="flex flex-wrap items-end justify-end gap-3 sm:gap-4 shrink-0 min-w-0 max-w-full ml-auto">
                 <h1
-                  className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-blue-500 via-pink-500 to-yellow-400 bg-clip-text text-transparent drop-shadow-lg tracking-tight flex-shrink-0 order-1 sm:order-none"
+                  className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-blue-500 via-pink-500 to-yellow-400 bg-clip-text text-transparent drop-shadow-lg tracking-tight flex-shrink-0"
                   style={{
                     WebkitTextStroke: "1px #222",
                     textShadow: "0 4px 24px rgba(0,0,0,0.18)",
@@ -3031,13 +3028,14 @@ useEffect(() => {
                   LAB
                   <span className="block w-12 h-0.5 mt-1 rounded-full bg-gradient-to-r from-blue-400 via-pink-400 to-yellow-300" />
                 </h1>
-                <div className="order-2 sm:order-none min-w-0 max-w-[min(100%,42rem)]">
-                  <ExchangeBulkActionsPanel
-                    selectedExchanges={selectedExchanges}
-                    openToolbarPasswordPrompt={openToolbarPasswordPrompt}
-                    onNotice={setExchangeSyncNotice}
-                  />
-                </div>
+              </div>
+              {/* Right column: exchange bulk actions pinned top-right */}
+              <div className="w-full flex justify-end md:justify-self-end md:col-start-2 md:row-start-1 md:max-w-[min(100%,48rem)]">
+                <ExchangeBulkActionsPanel
+                  selectedExchanges={selectedExchanges}
+                  openToolbarPasswordPrompt={openToolbarPasswordPrompt}
+                  onNotice={setExchangeSyncNotice}
+                />
               </div>
             </div>
               {false && (
@@ -3147,7 +3145,6 @@ useEffect(() => {
                   </div>
                 </div>
               )}
-            </div>
             </div>
             <div className="flex min-w-0 w-full max-w-full">
               {/* Sidebar */}

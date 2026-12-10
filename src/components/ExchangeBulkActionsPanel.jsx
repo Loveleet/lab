@@ -261,7 +261,7 @@ export default function ExchangeBulkActionsPanel({
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-end gap-3 sm:gap-4 w-auto min-w-0 ml-auto rounded-xl px-3 py-2.5 bg-gradient-to-r from-cyan-950/90 via-slate-900 to-violet-950/90 border-2 border-cyan-400/70 shadow-[0_0_20px_rgba(34,211,238,0.15)]">
+      <div className="flex flex-wrap items-end justify-end gap-2 sm:gap-3 w-full md:w-max max-w-full min-w-0 rounded-xl px-3 py-2.5 bg-gradient-to-r from-cyan-950/90 via-slate-900 to-violet-950/90 border-2 border-cyan-400/70 shadow-[0_0_20px_rgba(34,211,238,0.15)]">
         <div className="flex flex-col gap-1 shrink-0">
           <span className="text-xs sm:text-sm font-bold text-cyan-200 uppercase tracking-wide drop-shadow-sm">
             Exchange action
