@@ -2953,9 +2953,9 @@ useEffect(() => {
           <>
             {/* Sticky LAB section at the very top of the app, outside the main flex container */}
             <div className="sticky top-0 z-40 w-full max-w-full border-b border-gray-200 dark:border-gray-700 shadow-sm bg-[#f5f6fa] dark:bg-black px-3 py-2">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 w-full min-w-0">
-              {/* Left: Refresh + LAB */}
-              <div className="flex items-center gap-4 sm:gap-6 shrink-0 min-w-0">
+              <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 w-full min-w-0">
+              {/* Left: refresh / sync */}
+              <div className="flex items-center gap-4 sm:gap-6 shrink-0 min-w-0 flex-wrap flex-1">
                 <RefreshControls
                   onRefresh={refreshAllData}
                   storageKey="app_main"
@@ -3018,24 +3018,28 @@ useEffect(() => {
                     Flush closed file
                   </button>
                 </div>
-                <h1
-                  className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-blue-500 via-pink-500 to-yellow-400 bg-clip-text text-transparent drop-shadow-lg tracking-tight flex-shrink-0"
-                style={{
-                  WebkitTextStroke: '1px #222',
-                  textShadow: '0 4px 24px rgba(0,0,0,0.18)',
-                }}
-              >
-                LAB
-                  <span className="block w-12 h-0.5 mt-1 rounded-full bg-gradient-to-r from-blue-400 via-pink-400 to-yellow-300"></span>
-              </h1>
-            </div>
-              <div className="w-full basis-full mt-2 pt-2 border-t border-cyan-500/40">
-                <ExchangeBulkActionsPanel
-                  selectedExchanges={selectedExchanges}
-                  openToolbarPasswordPrompt={openToolbarPasswordPrompt}
-                  onNotice={setExchangeSyncNotice}
-                />
               </div>
+              {/* Right: LAB + exchange bulk actions */}
+              <div className="flex flex-wrap items-end justify-end gap-3 sm:gap-4 shrink-0 min-w-0 max-w-full ml-auto">
+                <h1
+                  className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-blue-500 via-pink-500 to-yellow-400 bg-clip-text text-transparent drop-shadow-lg tracking-tight flex-shrink-0 order-1 sm:order-none"
+                  style={{
+                    WebkitTextStroke: "1px #222",
+                    textShadow: "0 4px 24px rgba(0,0,0,0.18)",
+                  }}
+                >
+                  LAB
+                  <span className="block w-12 h-0.5 mt-1 rounded-full bg-gradient-to-r from-blue-400 via-pink-400 to-yellow-300" />
+                </h1>
+                <div className="order-2 sm:order-none min-w-0 max-w-[min(100%,42rem)]">
+                  <ExchangeBulkActionsPanel
+                    selectedExchanges={selectedExchanges}
+                    openToolbarPasswordPrompt={openToolbarPasswordPrompt}
+                    onNotice={setExchangeSyncNotice}
+                  />
+                </div>
+              </div>
+            </div>
               {false && (
               <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 flex-1 min-w-[min(100%,20rem)]">
                   {/* Batch set stop (Binance) — hidden; not used */}
