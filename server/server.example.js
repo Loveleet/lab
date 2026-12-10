@@ -2257,6 +2257,82 @@ app.post("/api/quantity-preview", (req, res) => proxyPostToPython(req, res, 2000
 app.get("/api/set-all-stop-preview", proxyGetToPython);
 app.post("/api/set-all-stop-one", (req, res) => proxyActionToPython(req, res, 120000));
 
+// ── Global trail stop + bulk exchange actions (stub until api_signals + Machine 1) ──
+let trailStopGlobalStub = {
+  is_active: false,
+  interval: null,
+  side: "BOTH",
+  profit_guard: false,
+  updated_at: null,
+};
+
+app.get("/api/trail-stop/status", (req, res) => {
+  res.json({ ok: true, ...trailStopGlobalStub });
+});
+
+app.post("/api/trail-stop/enroll", async (req, res) => {
+  if (!(await requireActionPassword(req, res))) return;
+  const body = req.body || {};
+  const interval = String(body.interval || "4h").trim();
+  const side = String(body.side || "BOTH").trim().toUpperCase();
+  trailStopGlobalStub = {
+    is_active: true,
+    interval,
+    side: ["BUY", "SELL", "BOTH"].includes(side) ? side : "BOTH",
+    profit_guard: !!body.profit_guard,
+    updated_at: new Date().toISOString(),
+  };
+  res.json({
+    ok: true,
+    message:
+      "[Stub] Global trail saved. Immediate exchange apply + Machine 1 interval worker will use api_signals when wired.",
+    immediate: { updated: 0, skipped: 0, stub: true },
+    ...trailStopGlobalStub,
+  });
+});
+
+app.post("/api/trail-stop/deactivate", async (req, res) => {
+  if (!(await requireActionPassword(req, res))) return;
+  trailStopGlobalStub = {
+    ...trailStopGlobalStub,
+    is_active: false,
+    updated_at: new Date().toISOString(),
+  };
+  res.json({
+    ok: true,
+    is_active: false,
+    message: "[Stub] Trail deactivated in server memory (replace with Postgres singleton).",
+  });
+});
+
+app.post("/api/exchange-bulk-action/preview", async (req, res) => {
+  if (!(await requireActionPassword(req, res))) return;
+  const body = req.body || {};
+  res.json({
+    ok: true,
+    stub: true,
+    action: body.action,
+    side: body.side,
+    count: 0,
+    message: "[Stub] Preview only — connect api_signals for exchange open positions.",
+    logs: ["(stub) No legs processed."],
+  });
+});
+
+app.post("/api/exchange-bulk-action/run", async (req, res) => {
+  if (!(await requireActionPassword(req, res))) return;
+  const body = req.body || {};
+  res.json({
+    ok: true,
+    stub: true,
+    action: body.action,
+    side: body.side,
+    count: 0,
+    message: "[Stub] Bulk close not executed — Python exchange API pending.",
+    logs: ["(stub) Wire POST to api_signals bulk close."],
+  });
+});
+
 // ✅ API: Fetch Signal Processing Logs with Pagination and Filtering
 app.get("/api/SignalProcessingLogs", async (req, res) => {
   try {

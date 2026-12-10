@@ -28,6 +28,7 @@ import EmaTrendGrid, { EmaUpdatedAgo } from "./components/EmaTrendGrid";
 import TradeComparePage from "./components/TradeComparePage";
 import ClientsPage from "./components/ClientsPage";
 import SoundSettings from "./components/SoundSettings";
+import ExchangeBulkActionsPanel from "./components/ExchangeBulkActionsPanel";
 import { API_BASE_URL, getApiBaseUrl, api, apiFetch, loadRuntimeApiConfig, isLocalhostOrigin, isGitHubPagesOrigin, getLocalhostUseCloudFallback } from "./config";
 import { fetchTradesSmart, flushClosedCache, getClosedCacheStats, mergeRunningAndClosed, isClosedTrade, isRunningTrade } from "./tradesCache";
 import {
@@ -483,7 +484,6 @@ const App = () => {
     try {
       const saved = localStorage.getItem(SOUND_STORAGE_KEY);
       const merged = (raw) => ({
-        visualNotify: true,
         browserNotify: false,
         ...(typeof raw === "object" && raw ? raw : {}),
         visualNotify: raw?.visualNotify !== false,
@@ -2974,6 +2974,11 @@ useEffect(() => {
                 {exchangeSyncNotice ? (
                   <span className="text-[10px] text-amber-300 max-w-[14rem] leading-tight">{exchangeSyncNotice}</span>
                 ) : null}
+                <ExchangeBulkActionsPanel
+                  selectedExchanges={selectedExchanges}
+                  openToolbarPasswordPrompt={openToolbarPasswordPrompt}
+                  onNotice={setExchangeSyncNotice}
+                />
                 <div className="flex flex-col gap-1 min-w-[9rem] max-w-[11rem]">
                   {closedCacheProgress && (
                     <div className="text-[10px] text-gray-600 dark:text-gray-400">
