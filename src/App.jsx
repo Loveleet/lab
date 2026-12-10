@@ -2972,13 +2972,8 @@ useEffect(() => {
                   {binanceRefreshing ? "Syncing…" : "Refresh exchanges"}
                 </button>
                 {exchangeSyncNotice ? (
-                  <span className="text-[10px] text-amber-300 max-w-[14rem] leading-tight">{exchangeSyncNotice}</span>
+                  <span className="text-xs text-amber-300 max-w-[18rem] leading-snug font-medium">{exchangeSyncNotice}</span>
                 ) : null}
-                <ExchangeBulkActionsPanel
-                  selectedExchanges={selectedExchanges}
-                  openToolbarPasswordPrompt={openToolbarPasswordPrompt}
-                  onNotice={setExchangeSyncNotice}
-                />
                 <div className="flex flex-col gap-1 min-w-[9rem] max-w-[11rem]">
                   {closedCacheProgress && (
                     <div className="text-[10px] text-gray-600 dark:text-gray-400">
@@ -3034,7 +3029,13 @@ useEffect(() => {
                   <span className="block w-12 h-0.5 mt-1 rounded-full bg-gradient-to-r from-blue-400 via-pink-400 to-yellow-300"></span>
               </h1>
             </div>
-
+              <div className="w-full basis-full mt-2 pt-2 border-t border-cyan-500/40">
+                <ExchangeBulkActionsPanel
+                  selectedExchanges={selectedExchanges}
+                  openToolbarPasswordPrompt={openToolbarPasswordPrompt}
+                  onNotice={setExchangeSyncNotice}
+                />
+              </div>
               {false && (
               <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 flex-1 min-w-[min(100%,20rem)]">
                   {/* Batch set stop (Binance) — hidden; not used */}

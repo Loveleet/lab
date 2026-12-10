@@ -261,13 +261,13 @@ export default function ExchangeBulkActionsPanel({
 
   return (
     <>
-      <div className="flex flex-wrap items-end gap-2 border-l border-gray-300 dark:border-gray-600 pl-3 ml-1 min-w-0 max-w-full">
-        <div className="flex flex-col gap-0.5">
-          <span className="text-[10px] font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
+      <div className="flex flex-wrap items-end gap-3 sm:gap-4 w-full min-w-0 rounded-xl px-3 py-2.5 bg-gradient-to-r from-cyan-950/90 via-slate-900 to-violet-950/90 border-2 border-cyan-400/70 shadow-[0_0_20px_rgba(34,211,238,0.15)]">
+        <div className="flex flex-col gap-1 shrink-0">
+          <span className="text-xs sm:text-sm font-bold text-cyan-200 uppercase tracking-wide drop-shadow-sm">
             Exchange action
           </span>
           <select
-            className="text-xs rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#111] text-gray-900 dark:text-gray-100 px-2 py-1.5 min-w-[7.5rem]"
+            className="text-sm font-semibold rounded-lg border-2 border-cyan-300/80 bg-slate-950 text-cyan-50 px-3 py-2 min-w-[9rem] focus:ring-2 focus:ring-cyan-400"
             value={bulkAction}
             onChange={(e) => setBulkAction(e.target.value)}
           >
@@ -281,10 +281,10 @@ export default function ExchangeBulkActionsPanel({
 
         {isTrail && (
           <>
-            <div className="flex flex-col gap-0.5">
-              <span className="text-[10px] font-medium text-gray-500 dark:text-gray-400">HA interval</span>
+            <div className="flex flex-col gap-1 shrink-0">
+              <span className="text-xs sm:text-sm font-bold text-amber-200">HA interval</span>
               <select
-                className="text-xs rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#111] px-2 py-1.5"
+                className="text-sm font-semibold rounded-lg border-2 border-amber-300/80 bg-slate-950 text-amber-50 px-3 py-2 focus:ring-2 focus:ring-amber-400"
                 value={trailInterval}
                 onChange={(e) => setTrailInterval(e.target.value)}
               >
@@ -295,12 +295,12 @@ export default function ExchangeBulkActionsPanel({
                 ))}
               </select>
             </div>
-            <label className="flex items-center gap-1.5 text-xs text-gray-700 dark:text-gray-300 pb-1 cursor-pointer max-w-[11rem]">
+            <label className="flex items-center gap-2 text-sm font-medium text-lime-100 pb-2 cursor-pointer max-w-[14rem]">
               <input
                 type="checkbox"
                 checked={profitGuard}
                 onChange={(e) => setProfitGuard(e.target.checked)}
-                className="rounded"
+                className="rounded w-4 h-4 accent-lime-400"
               />
               <span title="Only update stop if exit at HA level would be net profit after fees">
                 Profit-only trail
@@ -309,10 +309,10 @@ export default function ExchangeBulkActionsPanel({
           </>
         )}
 
-        <div className="flex flex-col gap-0.5">
-          <span className="text-[10px] font-medium text-gray-500 dark:text-gray-400">Side</span>
+        <div className="flex flex-col gap-1 shrink-0">
+          <span className="text-xs sm:text-sm font-bold text-fuchsia-200">Side</span>
           <select
-            className="text-xs rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#111] px-2 py-1.5"
+            className="text-sm font-semibold rounded-lg border-2 border-fuchsia-300/80 bg-slate-950 text-fuchsia-50 px-3 py-2 focus:ring-2 focus:ring-fuchsia-400"
             value={sideFilter}
             onChange={(e) => setSideFilter(e.target.value)}
           >
@@ -328,7 +328,7 @@ export default function ExchangeBulkActionsPanel({
           type="button"
           disabled={runDisabled}
           onClick={handleRunClick}
-          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+          className="text-sm font-bold px-4 py-2.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-500/30 disabled:opacity-50 disabled:cursor-not-allowed border border-sky-300/50"
           title={
             isTrail
               ? "Save global trail config and apply once on exchange (Machine 1 continues on interval)"
@@ -342,15 +342,17 @@ export default function ExchangeBulkActionsPanel({
           <button
             type="button"
             onClick={handleDeactivateTrail}
-            className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-amber-600 text-amber-700 dark:text-amber-300 hover:bg-amber-500/10"
+            className="text-sm font-bold px-4 py-2.5 rounded-lg border-2 border-amber-400 bg-amber-500/20 text-amber-100 hover:bg-amber-500/40"
           >
             Deactivate trail
           </button>
         )}
 
         <span
-          className={`text-[10px] leading-tight max-w-[14rem] ${
-            trailStatus.is_active ? "text-emerald-700 dark:text-emerald-300" : "text-gray-500 dark:text-gray-400"
+          className={`text-sm font-semibold leading-snug px-3 py-1.5 rounded-lg border max-w-[20rem] ${
+            trailStatus.is_active
+              ? "text-emerald-100 bg-emerald-600/30 border-emerald-400"
+              : "text-slate-300 bg-slate-800/80 border-slate-500"
           }`}
           title={statusLoading ? "Refreshing status…" : trailStatusLabel(trailStatus)}
         >
