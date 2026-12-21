@@ -669,6 +669,8 @@ const [selectedClients, setSelectedClients] = useState(() => {
   } catch (_) {}
   return {};
 });
+/** All clients from /api/clients (Clients page roster), not only ids on trade rows */
+const [clientRoster, setClientRoster] = useState([]);
 useEffect(() => {
   localStorage.setItem("selectedClients", JSON.stringify(selectedClients));
 }, [selectedClients]);
@@ -874,6 +876,16 @@ const [selectedIntervals, setSelectedIntervals] = useState(() => {
         setManageAutoPositionSides({ buyActive: true, sellActive: true });
       }
 
+      let rosterClients = [];
+      try {
+        const clientsRes = await apiFetch("/api/clients");
+        const clientsPayload = clientsRes.ok ? await clientsRes.json().catch(() => ({})) : {};
+        rosterClients = Array.isArray(clientsPayload?.clients) ? clientsPayload.clients : [];
+        setClientRoster(rosterClients);
+      } catch {
+        setClientRoster([]);
+      }
+
       // Machines + signals: unique values from trade rows (no separate /api/machines)
       const machinesFromTrades = deriveMachinesFromTrades(trades, toMachineKey);
       const signalKeys = deriveSignalsFromTrades(trades);
@@ -899,12 +911,13 @@ const [selectedIntervals, setSelectedIntervals] = useState(() => {
         return merged;
       });
       const clientIds = Array.from(
-        new Set(
-          trades
+        new Set([
+          ...trades
             .map((t) => tradeClientId(t))
             .filter((id) => id > 0)
-            .map(String)
-        )
+            .map(String),
+          ...rosterClients.map((c) => String(c.id)).filter((id) => id && id !== "undefined"),
+        ])
       );
       setSelectedClients((prev) => {
         const merged = mergeFilterSelections(clientIds, prev, true);
@@ -1451,15 +1464,25 @@ const getFilteredForTitle = useMemo(() => {
   // Signals list available in current filtered data (for settings UI)
   const clientsForFilter = useMemo(() => {
     const map = new Map();
+    (Array.isArray(clientRoster) ? clientRoster : []).forEach((c) => {
+      const id = c?.id != null ? String(c.id) : "";
+      if (!id) return;
+      const name =
+        [c.first_name, c.last_name].filter(Boolean).join(" ").trim() ||
+        tradeClientName({ client_id: id, client_name: c.name }) ||
+        `Client ${id}`;
+      map.set(id, name);
+    });
     (Array.isArray(tradeData) ? tradeData : []).forEach((t) => {
       const id = tradeClientId(t);
       if (id <= 0) return;
-      if (!map.has(id)) map.set(id, tradeClientName(t) || `Client ${id}`);
+      const sid = String(id);
+      if (!map.has(sid)) map.set(sid, tradeClientName(t) || `Client ${id}`);
     });
     return Array.from(map.entries())
-      .map(([id, name]) => ({ id: String(id), name }))
+      .map(([id, name]) => ({ id, name }))
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [tradeData]);
+  }, [clientRoster, tradeData]);
 
   const availableSignals = useMemo(() => {
     const set = new Set(

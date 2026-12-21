@@ -321,7 +321,7 @@ const TradeFilterPanel = ({
         )}
         <div className="flex flex-wrap gap-2">
           {(clientsForFilter || []).length === 0 && (
-            <span className="text-xs text-gray-500">Click Refresh exchanges</span>
+            <span className="text-xs text-gray-500">No clients — refresh dashboard or add clients on Clients page</span>
           )}
           {(clientsForFilter || []).map((c) => (
             <label key={c.id} className="flex items-center space-x-2 bg-white dark:bg-gray-800 rounded px-2 py-1 shadow-sm border border-gray-200 dark:border-gray-700">
