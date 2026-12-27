@@ -1510,7 +1510,13 @@ return (
                     );
                   }
                   const rawVal = item[key];
-                  const val = typeof rawVal === "string" ? rawVal : rawVal != null ? String(rawVal) : "";
+                  let val = typeof rawVal === "string" ? rawVal : rawVal != null ? String(rawVal) : "";
+                  if (
+                    (key === "Client" || key === "client_name" || key === "Client Name") &&
+                    (!val || /^(n\/a|na|n\.a\.|none|-|—)$/i.test(val.trim()))
+                  ) {
+                    val = "House";
+                  }
                   return key === "Pair" ? (
                     <td
                       key={colIndex}
