@@ -910,7 +910,6 @@ const [selectedIntervals, setSelectedIntervals] = useState(() => {
         localStorage.setItem("selectedSignals", JSON.stringify(merged));
         return merged;
       });
-      const hasHouseTrades = trades.some((t) => tradeClientId(t) <= 0);
       const clientIds = Array.from(
         new Set([
           ...trades
@@ -918,7 +917,6 @@ const [selectedIntervals, setSelectedIntervals] = useState(() => {
             .filter((id) => id > 0)
             .map(String),
           ...rosterClients.map((c) => String(c.id)).filter((id) => id && id !== "undefined"),
-          ...(hasHouseTrades ? ["0"] : []),
         ])
       );
       setSelectedClients((prev) => {
@@ -1294,11 +1292,11 @@ const filteredTradeData = useMemo(() => {
         return false;
       }
       const cid = tradeClientId(trade);
-      const cidKey = cid > 0 ? String(cid) : "0";
+      if (cid <= 0) return false;
       const enabledClients = Object.entries(selectedClients || {})
         .filter(([, on]) => on === true)
         .map(([id]) => String(id));
-      if (enabledClients.length && !enabledClients.includes(cidKey)) {
+      if (enabledClients.length && !enabledClients.includes(String(cid))) {
         return false;
       }
     }
@@ -1478,10 +1476,7 @@ const getFilteredForTitle = useMemo(() => {
     });
     (Array.isArray(tradeData) ? tradeData : []).forEach((t) => {
       const id = tradeClientId(t);
-      if (id <= 0) {
-        map.set("0", "House");
-        return;
-      }
+      if (id <= 0) return;
       const sid = String(id);
       if (!map.has(sid)) map.set(sid, tradeClientName(t) || `Client ${id}`);
     });
