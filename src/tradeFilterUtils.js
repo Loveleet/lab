@@ -60,7 +60,7 @@ export function tradeClientName(trade) {
   const id = tradeClientId(trade);
   if (name) return name;
   if (id > 0) return `Client ${id}`;
-  return "";
+  return "House";
 }
 
 export function tradeVenue(trade) {
