@@ -121,7 +121,7 @@ const formatTradeData = (trade, index) => ({
     "📋": "copy", // Copy button column
     Unique_ID: trade.unique_id || "N/A",
     Exchange: tradeVenue(trade),
-    Client: tradeClientName(trade),
+    Client: tradeClientName(trade) || "House",
     ...(tradeClientId(trade) > 0 ? { client_id: tradeClientId(trade) } : {}),
     macd_action: trade.macd_action ?? trade.MACD_Action ?? trade.macdAction ?? "N/A",
     "Candle_🕒": formatDateTime(trade.candel_time),

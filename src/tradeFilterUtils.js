@@ -55,8 +55,11 @@ export function tradeClientId(trade) {
   }
 }
 
+const PLACEHOLDER_CLIENT_NAMES = new Set(["", "n/a", "na", "n.a.", "none", "null", "undefined", "-", "—"]);
+
 export function tradeClientName(trade) {
-  const name = String(trade?.client_name || trade?.clientName || "").trim();
+  const raw = String(trade?.client_name || trade?.clientName || "").trim();
+  const name = PLACEHOLDER_CLIENT_NAMES.has(raw.toLowerCase()) ? "" : raw;
   const id = tradeClientId(trade);
   if (name) return name;
   if (id > 0) return `Client ${id}`;
