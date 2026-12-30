@@ -3857,8 +3857,10 @@ export default function SingleTradeLiveView({ formattedRow: initialFormattedRow,
     const qtyStr = (amount ?? "").toString().trim();
     if (!sym) throw new Error("Symbol not found");
     if (!qtyStr) throw new Error("Quantity to close required");
-    const qty = parseFloat(qtyStr);
+    let qty = parseFloat(qtyStr);
     if (!Number.isFinite(qty) || qty <= 0) throw new Error("Quantity must be a positive number");
+    const maxQty = Math.abs(parseFloat(posRef?.positionAmt) || 0);
+    if (maxQty > 0 && qty > maxQty) qty = maxQty;
     const res = await apiFetch(api("/api/partial-close"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -5502,7 +5504,7 @@ export default function SingleTradeLiveView({ formattedRow: initialFormattedRow,
         requireAmount={actionModal.type === "partialClose"}
         amountFirst={actionModal.type === "partialClose"}
         amountLabel={actionModal.type === "execute" ? "Amount" : actionModal.type === "partialClose" ? "Quantity to close" : "Investment amount"}
-        amountPlaceholder={actionModal.type === "execute" ? "0" : actionModal.type === "partialClose" && actionModal.position ? String(Math.abs(parseFloat(actionModal.position.positionAmt) || 0)) : "0"}
+        amountPlaceholder={actionModal.type === "execute" ? "0" : actionModal.type === "partialClose" ? "qty to close (less than full size)" : "0"}
         extraLabel={actionModal.type === "setStopPrice" ? "Stop price" : actionModal.type === "autoPilot" ? "Action" : actionModal.type === "endTrade" ? "Position side" : actionModal.type === "hedge" ? "Hedge" : actionModal.type === "partialClose" ? "Position" : undefined}
         extraValue={actionModal.type === "setStopPrice" ? (actionModal.stopPrice ?? stopPrice) : actionModal.type === "autoPilot" ? (actionModal.autoEnable ? "enable" : "disable") : actionModal.type === "endTrade" ? (actionModal.positionSide || "BOTH") : actionModal.type === "hedge" ? actionModal.hedgeSummary : actionModal.type === "partialClose" && actionModal.position ? `${(actionModal.position.positionSide || "LONG").toString().toUpperCase()} • max ${Math.abs(parseFloat(actionModal.position.positionAmt) || 0)}` : undefined}
         onConfirm={actionModal.type ? getConfirmHandler(actionModal.type) : undefined}
