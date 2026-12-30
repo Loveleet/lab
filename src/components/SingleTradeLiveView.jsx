@@ -3793,8 +3793,9 @@ export default function SingleTradeLiveView({ formattedRow: initialFormattedRow,
     const symbol = (row?.symbol || signalSymbol || "").toString().trim().toUpperCase();
     const position_side = (row?.positionSide || "LONG").toString().toUpperCase();
     const amount = (row?.amount ?? "").toString().trim();
-    const exchange = String(accountFields.exchange || "").trim().toLowerCase();
-    const client_id = Number(accountFields.client_id) || 0;
+    const exchange = String(row?.exchange || accountFields.exchange || "").trim().toLowerCase();
+    const client_id = Number(row?.client_id ?? accountFields.client_id) || 0;
+    const quantity = row?.quantity != null ? parseFloat(row.quantity) : NaN;
     if (!symbol) throw new Error("Symbol not found");
     if (!amount) throw new Error("Amount required");
     if (exchange === "delta" && client_id <= 0) {
@@ -3808,6 +3809,7 @@ export default function SingleTradeLiveView({ formattedRow: initialFormattedRow,
         symbol,
         position_side,
         amount,
+        ...(Number.isFinite(quantity) && quantity > 0 ? { quantity } : {}),
         exchange,
         client_id,
         password: (password || "").trim(),
@@ -3816,6 +3818,13 @@ export default function SingleTradeLiveView({ formattedRow: initialFormattedRow,
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data?.message || data?.error || "Add investment failed");
     if (data?.ok === false) throw new Error(data?.message || "Add investment failed");
+    const msg = String(data?.message || "");
+    if (/already has open position/i.test(msg)) {
+      throw new Error("Exchange did not add size — server skipped because the position is already open.");
+    }
+    if (data?.order == null && data?.quantity == null) {
+      throw new Error(msg || "Investment not placed on the exchange.");
+    }
     addInvestmentRowRef.current = null;
     setBinanceDataRefreshKey((k) => k + 1);
     const venueLabel = exchange === "delta" ? "Delta" : "Binance";
@@ -5413,10 +5422,12 @@ export default function SingleTradeLiveView({ formattedRow: initialFormattedRow,
                     symbol: addInvestmentPreview.symbol,
                     positionSide: addInvestmentPreview.positionSide,
                     amount: addInvestmentPreview.newAmount.trim(),
+                    quantity: addInvNewQty,
+                    exchange: accountFields.exchange,
+                    client_id: accountFields.client_id,
                   };
                   setActionModal({ open: true, type: "addInvestment" });
                   setAddInvestmentPreview(null);
-                  setAddInvNewQty(null);
                 }}
                 className="px-4 py-2 rounded-2xl-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
